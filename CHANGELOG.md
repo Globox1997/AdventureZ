@@ -1,6 +1,6 @@
 ### Added:
-- Neoforge support
+- Dragon rideable config
 ### Fixed:
 - 
 ### Changed:
-- Updated to 26.3
+- 

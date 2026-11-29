@@ -218,5 +218,6 @@
   "text.autoconfig.adventurez.option.dubious_pumpkin_spawn_chance": "Dubious Pumpkin Spawn Chance",
   "text.autoconfig.adventurez.option.crystal_beetle_spawn_weight": "Crystal Beetle Spawn Weight",
   "text.autoconfig.adventurez.option.terracotta_golem_spawn_weight": "Terracotta Golem Spawn Weight",
+  "text.autoconfig.adventurez.option.allow_other_players_ride_dragon": "Allow Other Players Ride Dragon",
   "pack.adventurez.tooltiprareness_adventurez": "tooltiprareness adventurez compat"
 }

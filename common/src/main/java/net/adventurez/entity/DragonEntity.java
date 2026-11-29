@@ -71,8 +71,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import com.mojang.blaze3d.platform.InputConstants;
+
 import java.util.Optional;
 import java.util.UUID;
+
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.UUIDUtil;
@@ -511,7 +513,7 @@ public class DragonEntity extends PathfinderMob implements OwnableEntity {
             return bl ? InteractionResult.CONSUME : InteractionResult.PASS;
         } else {
             // Check for owner
-            if (this.isTamed() && this.getSize() > 1 && this.isOwner(player)) {
+            if (this.isTamed() && this.getSize() > 1 && (this.isOwner(player) || ConfigInit.CONFIG.allow_other_players_ride_dragon)) {
                 if (item == Items.CHEST && !this.hasChest() && this.getSize() > 2) {
                     this.level().playSound(null, this, SoundInit.EQUIP_CHEST_EVENT, SoundSource.NEUTRAL, 0.5F, 1.0F);
                     this.setHasChest(true);
