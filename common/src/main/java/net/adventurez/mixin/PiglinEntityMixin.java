@@ -1,9 +1,5 @@
 package net.adventurez.mixin;
 
-import java.util.List;
-
-import org.spongepowered.asm.mixin.Mixin;
-
 import net.adventurez.entity.PiglinBeastEntity;
 import net.adventurez.init.ConfigInit;
 import net.adventurez.init.EntityInit;
@@ -11,15 +7,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.EntityTypes;
+import org.spongepowered.asm.mixin.Mixin;
+
+import java.util.List;
 
 @SuppressWarnings("deprecation")
 @Mixin(Piglin.class)
@@ -33,8 +28,7 @@ public abstract class PiglinEntityMixin extends AbstractPiglin {
     public void die(DamageSource source) {
         if (!this.level().isClientSide() && ConfigInit.CONFIG.piglin_beast_attack_piglin_spawn_chance != 0) {
             if (this.getLastHurtByMob() != null && this.getLastHurtByMob() instanceof Player && this.level().dimension() == Level.NETHER) {
-                int spawnChanceInt = this.level().getRandom().nextInt(ConfigInit.CONFIG.piglin_beast_attack_piglin_spawn_chance) + 1;
-                if (spawnChanceInt == 1 && isEntityNearby(EntityTypes.PIGLIN, 12D, 2) && !isEntityNearby(EntityInit.PIGLIN_BEAST, 40D, 1)) {
+                if (this.level().getRandom().nextFloat() < ((float) ConfigInit.CONFIG.piglin_beast_attack_piglin_spawn_chance / 100f) && isEntityNearby(EntityTypes.PIGLIN, 12D, 2) && !isEntityNearby(EntityInit.PIGLIN_BEAST, 40D, 1)) {
                     PiglinBeastEntity beastEntity = EntityInit.PIGLIN_BEAST.create(this.level(), EntitySpawnReason.MOB_SUMMONED);
                     int posYOfPlayer = this.blockPosition().getY();
                     for (int counter = 0; counter < 100; counter++) {

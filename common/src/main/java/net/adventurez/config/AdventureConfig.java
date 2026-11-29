@@ -18,20 +18,20 @@ public class AdventureConfig implements ConfigData {
     public int nightmare_spawn_weight = 5;
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    @Comment("Chance for spawning when mining gold ore in nether; 1/Value")
-    public int piglin_beast_ore_spawn_chance = 30;
+    @Comment("Chance for spawning when mining gold ore in nether")
+    public int piglin_beast_ore_spawn_chance = 3;
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    @Comment("Chance for spawning when killing too many piglins; 1/Value")
-    public int piglin_beast_attack_piglin_spawn_chance = 7;
+    @Comment("Chance for spawning when killing too many piglins")
+    public int piglin_beast_attack_piglin_spawn_chance = 2;
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.Gui.RequiresRestart
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
     public int mini_blackstone_golem_spawn_weight = 5;
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    @Comment("Chance for spawning when thunder occurs; 1/Value")
-    public int summoner_thunder_spawn_chance = 4;
+    @Comment("Chance for spawning when thunder occurs")
+    public int summoner_thunder_spawn_chance = 25;
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.Gui.RequiresRestart
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
@@ -59,8 +59,8 @@ public class AdventureConfig implements ConfigData {
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.Gui.RequiresRestart
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    @Comment("Chance for spawning when geode generates; 1/Value")
-    public int amethyst_golem_spawn_chance = 5;
+    @Comment("Chance for spawning when geode generates")
+    public int amethyst_golem_spawn_chance = 40;
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.Gui.RequiresRestart
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
@@ -68,8 +68,8 @@ public class AdventureConfig implements ConfigData {
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.Gui.RequiresRestart
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-    @Comment("Chance for spawning when desert well generates; 1/Value")
-    public int desert_rhino_well_spawn_chance = 1;
+    @Comment("Chance for spawning when desert well generates")
+    public int desert_rhino_well_spawn_chance = 100;
     @ConfigEntry.Category("spawn_setting")
     @ConfigEntry.Gui.RequiresRestart
     @ConfigEntry.BoundedDiscrete(min = 0, max = 100)

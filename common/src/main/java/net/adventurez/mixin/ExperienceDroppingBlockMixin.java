@@ -36,8 +36,7 @@ public abstract class ExperienceDroppingBlockMixin extends Block {
             if (!player.isCreative() && world.dimension() == Level.NETHER
                     && player.getMainHandItem().getEnchantments().keySet().stream().noneMatch(entry -> entry.is(Enchantments.SILK_TOUCH.identifier()))) {
                 if (world.getEntities(EntityInit.PIGLIN_BEAST, player.getBoundingBox().inflate(40D), EntitySelector.NO_SPECTATORS).isEmpty()) {
-                    int spawnChanceInt = world.getRandom().nextInt(ConfigInit.CONFIG.piglin_beast_ore_spawn_chance) + 1;
-                    if (spawnChanceInt == 1) {
+                    if (world.getRandom().nextFloat() < ((float) ConfigInit.CONFIG.piglin_beast_ore_spawn_chance / 100f)) {
 
                         PiglinBeastEntity beastEntity = EntityInit.PIGLIN_BEAST.create(world, EntitySpawnReason.MOB_SUMMONED);
                         int posYOfPlayer = player.blockPosition().getY();

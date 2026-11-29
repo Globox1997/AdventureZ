@@ -1,13 +1,5 @@
 package net.adventurez.mixin;
 
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
 import net.adventurez.entity.DesertRhinoEntity;
 import net.adventurez.init.ConfigInit;
 import net.adventurez.init.EntityInit;
@@ -21,6 +13,13 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.TemplateFeature;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(TemplateFeature.class)
 public class DesertWellFeatureMixin {
@@ -37,9 +36,8 @@ public class DesertWellFeatureMixin {
         if (info.getReturnValue() && this.isDesertWell()) {
             int rhinoSpawnChance = ConfigInit.CONFIG.desert_rhino_well_spawn_chance;
             if (!level.isClientSide() && rhinoSpawnChance != 0) {
-                int spawnChanceInt = random.nextInt(rhinoSpawnChance) + 1;
-                BlockPos spawnPos = origin.above(2).south(3).west();
-                if (spawnChanceInt == 1) {
+                if (level.getRandom().nextFloat() < ((float) rhinoSpawnChance / 100f)) {
+                    BlockPos spawnPos = origin.above(2).south(3).west();
                     for (int i = 0; i < 4; i++) {
                         if (i == 1) {
                             spawnPos = spawnPos.east(9);
