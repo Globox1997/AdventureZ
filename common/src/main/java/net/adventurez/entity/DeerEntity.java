@@ -41,7 +41,7 @@ public class DeerEntity extends Animal {
     }
 
     public static AttributeSupplier.Builder createDeerAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.MOVEMENT_SPEED, 0.215D);
+        return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.MOVEMENT_SPEED, 0.215D);
     }
 
     @Override
