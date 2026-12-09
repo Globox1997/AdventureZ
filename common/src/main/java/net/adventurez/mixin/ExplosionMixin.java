@@ -23,7 +23,7 @@ public class ExplosionMixin {
     @Final
     private @Nullable Entity source;
 
-    @ModifyExpressionValue(method = "hurtEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
+    @ModifyExpressionValue(method = { "hurtEntities()V", "hurtEntities(Ljava/util/List;)V" }, at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
     private List<Entity> collectBlocksAndDamageEntitiesMixin(List<Entity> list) {
         if (this.source != null) {
             if (this.source instanceof BlazeGuardianEntity || this.source instanceof VoidFragmentEntity) {

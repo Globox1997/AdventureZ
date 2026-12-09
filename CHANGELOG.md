@@ -1,6 +1,6 @@
 ### Added:
-- Dragon rideable config
-### Fixed:
 - 
+### Fixed:
+- Explosion crash
 ### Changed:
-- Spawn chance options to % values
+- 
