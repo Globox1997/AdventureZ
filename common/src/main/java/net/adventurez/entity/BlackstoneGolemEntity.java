@@ -1,5 +1,6 @@
 package net.adventurez.entity;
 
+import net.adventurez.AdventureMain;
 import net.adventurez.entity.nonliving.ThrownRockEntity;
 import net.adventurez.init.EntityInit;
 import net.adventurez.init.SoundInit;
@@ -64,9 +65,7 @@ public class BlackstoneGolemEntity extends Monster {
     public static final EntityDataAccessor<Boolean> HALF_LIFE_CHANGE;
     private static final Identifier WALKING_SPEED_INCREASE_ID;
     private static final AttributeModifier WALKING_SPEED_INCREASE;
-    private static final Predicate<Entity> NOT_STONEGOLEM = (entity) -> {
-        return entity.isAlive() && !(entity instanceof BlackstoneGolemEntity);
-    };
+    private static final Predicate<Entity> NOT_STONEGOLEM = (entity) -> entity.isAlive() && !(entity instanceof BlackstoneGolemEntity);
     private int cooldown = 0;
     private int thrownStoneCooldown = 120;
     private int attackTick;
@@ -283,6 +282,7 @@ public class BlackstoneGolemEntity extends Monster {
                 this.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(WALKING_SPEED_INCREASE_ID);
             }
             if (this.isInLava()) {
+                Vec3 vec3 = this.getDeltaMovement();
                 this.setDeltaMovement(this.getDeltaMovement().scale(1.9D));
             }
         }
@@ -389,8 +389,9 @@ public class BlackstoneGolemEntity extends Monster {
         this.attackTick = 10;
         this.level().broadcastEntityEvent(this, (byte) 4);
         this.playSound(SoundInit.BLACKSTONE_GOLEM_HURT_EVENT, 1.0F, 1.0F);
-        if (target instanceof LivingEntity)
-            ((LivingEntity) target).igniteForSeconds(3 + this.level().getRandom().nextInt(6));
+        if (target instanceof LivingEntity livingEntity) {
+            livingEntity.igniteForSeconds(3 + this.level().getRandom().nextInt(6));
+        }
         return super.doHurtTarget(level, target);
     }
 
@@ -398,8 +399,9 @@ public class BlackstoneGolemEntity extends Monster {
     protected SoundEvent getAmbientSound() {
         if (this.getEntityData().get(INVULNERABLE)) {
             return null;
-        } else
+        } else {
             return SoundInit.BLACKSTONE_GOLEM_IDLE_EVENT;
+        }
     }
 
     @Override
@@ -432,7 +434,6 @@ public class BlackstoneGolemEntity extends Monster {
         if (this.level().getDifficulty() == Difficulty.PEACEFUL) {
             this.discard();
         }
-
     }
 
     @Override
@@ -502,7 +503,7 @@ public class BlackstoneGolemEntity extends Monster {
     }
 
     public int getInvulnerableTimer() {
-        return (Integer) this.entityData.get(INVULNERABLE_TIMER);
+        return this.entityData.get(INVULNERABLE_TIMER);
     }
 
     public void setInvulTimer(int ticks) {
@@ -510,7 +511,7 @@ public class BlackstoneGolemEntity extends Monster {
     }
 
     public int getLavaTexture() {
-        return (Integer) this.entityData.get(LAVA_TEXTURE);
+        return this.entityData.get(LAVA_TEXTURE);
     }
 
     public void setLavaTexture(int ticks) {
@@ -520,8 +521,8 @@ public class BlackstoneGolemEntity extends Monster {
     @Override
     public void die(DamageSource source) {
         if (!this.level().isClientSide()) {
-            MiniBlackstoneGolemEntity smallStoneGolemEntity = (MiniBlackstoneGolemEntity) EntityInit.MINI_BLACKSTONE_GOLEM.create(this.level(), EntitySpawnReason.MOB_SUMMONED);
-            MiniBlackstoneGolemEntity smallStoneGolemEntitySecond = (MiniBlackstoneGolemEntity) EntityInit.MINI_BLACKSTONE_GOLEM.create(this.level(), EntitySpawnReason.MOB_SUMMONED);
+            MiniBlackstoneGolemEntity smallStoneGolemEntity = EntityInit.MINI_BLACKSTONE_GOLEM.create(this.level(), EntitySpawnReason.MOB_SUMMONED);
+            MiniBlackstoneGolemEntity smallStoneGolemEntitySecond = EntityInit.MINI_BLACKSTONE_GOLEM.create(this.level(), EntitySpawnReason.MOB_SUMMONED);
             smallStoneGolemEntity.snapTo(this.blockPosition().east(), this.level().getRandom().nextFloat() * 360F, 0.0F);
             smallStoneGolemEntitySecond.snapTo(this.blockPosition().west(), this.level().getRandom().nextFloat() * 360F, 0.0F);
             this.level().addFreshEntity(smallStoneGolemEntity);
@@ -561,7 +562,6 @@ public class BlackstoneGolemEntity extends Monster {
         public AttackGoal() {
             super(BlackstoneGolemEntity.this, 1.0D, true);
         }
-
     }
 
     static {
@@ -570,7 +570,7 @@ public class BlackstoneGolemEntity extends Monster {
         INVULNERABLE_TIMER = SynchedEntityData.defineId(BlackstoneGolemEntity.class, EntityDataSerializers.INT);
         LAVA_TEXTURE = SynchedEntityData.defineId(BlackstoneGolemEntity.class, EntityDataSerializers.INT);
         HALF_LIFE_CHANGE = SynchedEntityData.defineId(BlackstoneGolemEntity.class, EntityDataSerializers.BOOLEAN);
-        WALKING_SPEED_INCREASE_ID = Identifier.parse("adventurez:walking_speed_increase");
+        WALKING_SPEED_INCREASE_ID = AdventureMain.identifierOf("walking_speed_increase");
         WALKING_SPEED_INCREASE = new AttributeModifier(WALKING_SPEED_INCREASE_ID, 0.5D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 }
