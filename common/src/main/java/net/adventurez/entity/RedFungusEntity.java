@@ -56,7 +56,7 @@ public class RedFungusEntity extends PathfinderMob implements NeutralMob {
 
     public static AttributeSupplier.Builder createRedFungusAttributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.ATTACK_DAMAGE, 1.0D)
-                .add(Attributes.FOLLOW_RANGE, 38.0D);
+                .add(Attributes.FOLLOW_RANGE, 38.0D).add(Attributes.TEMPT_RANGE, 10);
     }
 
     public static boolean canSpawn(EntityType<RedFungusEntity> type, LevelAccessor world, EntitySpawnReason spawnReason, BlockPos pos, RandomSource random) {

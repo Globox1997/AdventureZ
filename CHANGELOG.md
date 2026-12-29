@@ -1,6 +1,7 @@
 ### Added:
 - 
 ### Fixed:
-- Explosion crash
+- Fungus crash
+- Saddle on nightmare
 ### Changed:
 - 

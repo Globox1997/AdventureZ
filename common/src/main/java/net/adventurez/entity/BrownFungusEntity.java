@@ -56,7 +56,7 @@ public class BrownFungusEntity extends PathfinderMob implements NeutralMob {
 
     public static AttributeSupplier.Builder createBrownFungusAttributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.ATTACK_DAMAGE, 1.0D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D);
+                .add(Attributes.FOLLOW_RANGE, 32.0D).add(Attributes.TEMPT_RANGE, 10);
     }
 
     public static boolean canSpawn(EntityType<BrownFungusEntity> type, LevelAccessor world, EntitySpawnReason spawnReason, BlockPos pos, RandomSource random) {
