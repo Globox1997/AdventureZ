@@ -170,6 +170,14 @@ public class NightmareEntity extends SkeletonHorse {
         return EntityInit.NIGHTMARE.create(serverWorld, EntitySpawnReason.MOB_SUMMONED);
     }
 
+    @Override
+    public boolean canUseSlot(EquipmentSlot slot) {
+        if (slot == EquipmentSlot.SADDLE) {
+            return this.isAlive() && !this.isBaby() && this.isTamed();
+        }
+        return super.canUseSlot(slot);
+    }
+
     static {
         WALKING_SPEED_INCREASE_ID = Identifier.parse("adventurez:walking_speed");
         WALKING_SPEED_INCREASE = new AttributeModifier(WALKING_SPEED_INCREASE_ID, 0.5D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
